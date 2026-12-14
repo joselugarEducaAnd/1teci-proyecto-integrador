@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261026TECI1SDA11PAGE04">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>4. Sprint 2: lógica y actuadores | Tu primer producto conectado: del plan al prototipo IoT</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Proyecto integrador de automatización e IoT para Tecnología e Ingeniería I">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261026TECI1SDA11PAGE04" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Tu primer producto conectado</a>
+</li>
+<li> <a href="../html/1-el-reto-y-el-plan.html" class="no-ch">1. El reto y el plan</a>
+</li>
+<li> <a href="../html/2-diseno-del-sistema.html" class="no-ch">2. Diseño del sistema</a>
+</li>
+<li> <a href="../html/3-sprint-1-sensores.html" class="no-ch">3. Sprint 1: sensores</a>
+</li>
+<li class="active"> <a href="../html/4-sprint-2-logica-y-actuadores.html" class="active no-ch">4. Sprint 2: lógica y actuadores</a>
+</li>
+<li> <a href="../html/5-sprint-3-integracion.html" class="no-ch">5. Sprint 3: integración</a>
+</li>
+<li> <a href="../html/6-telemetria-y-panel.html" class="no-ch">6. Telemetría y panel</a>
+</li>
+<li> <a href="../html/7-pruebas-error-y-mejora.html" class="no-ch">7. Pruebas, error y mejora</a>
+</li>
+<li> <a href="../html/8-memoria-tecnica.html" class="no-ch">8. Memoria técnica</a>
+</li>
+<li> <a href="../html/9-ensayo-y-presentacion-final.html" class="no-ch">9. Ensayo y presentación final</a>
+</li>
+<li> <a href="../html/catalogo-de-retos.html" class="no-ch">Catálogo de retos</a>
+</li>
+</ul>
+</nav><main id="20261026TECI1SDA11PAGE04" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">Tu primer producto conectado: del plan al prototipo IoT</p></div>
+<div class="page-header"><h1 class="page-title">4. Sprint 2: lógica y actuadores</h1></div>
+</header><div id="page-content-20261026TECI1SDA11PAGE04" class="page-content">
+<article id="20261026TECI1SDA11BLK004" class="box no-header">
+<header class="box-head no-icon">
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261026TECI1SDA11IDEV004" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261026TECI1SDA11IDEV004&quot;}">
+<style>.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}.exe-content pre.codigo{background:#f6f8fb;border:1px solid var(--chrome-linea);border-left:5px solid var(--chrome);border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.5;white-space:pre;margin:1em 0}.exe-content pre.consola{background:#1d2128;color:#e8edf3;border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.45;white-space:pre;margin:.4em 0 1em}.exe-content pre code{padding:0;background:none;color:inherit;font-size:1em}.exe-content p.cod-tit{font-weight:700;margin:1.2em 0 -.5em;color:var(--chrome-osc)}.exe-content span.etiqueta{display:inline-block;background:var(--chrome);color:#fff;font-weight:700;font-size:.8em;letter-spacing:.04em;border-radius:4px;padding:.1em .55em;margin-right:.5em}.exe-content code{font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}</style><div class="bloque bloque-nota"><p class="bloque-titulo">Qué vais a conseguir en esta página</p><p>Que el sistema decida y actúe: escribir sus reglas, programarlas en decidir(), montar los actuadores y conseguir que se muevan como deben. Este sprint ocupa las clases 5 y 6 y termina con la segunda revisión.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Primero las reglas, en castellano</p><p>Antes de programar, escribid en el plan las <b>reglas del sistema</b> en una tabla de dos columnas: <i>cuándo</i> (la condición) y <i>qué hace</i> (la acción). Por ejemplo, para la ventilación del aula: «cuando la temperatura pasa de 28 °C → se abre la rejilla y el LED se pone amarillo». Si una regla no se puede escribir así, clara y sin dudas, tampoco se va a poder programar.</p><p>Casi todas las reglas de un sistema automático encajan en uno de estos cinco patrones. Reconocer cuál es el vuestro os dice cómo programarlo. La tabla sirve de mapa para elegir: el umbral ya lo conocéis de la unidad de control, y los otros cuatro se explican debajo, cada uno con un programa de ejemplo.</p><div style="overflow-x:auto;max-width:100%"><table class="tabla-datos"><thead><tr><th>Patrón</th><th>Cuándo se usa</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Umbral</td><td>Hacer algo cuando una magnitud pasa de un valor.</td><td>Encender la luz cuando la LDR baja de cierto valor.</td></tr><tr><td>Histéresis</td><td>Como el umbral, pero sin que el actuador se encienda y apague sin parar cuando la magnitud ronda el valor.</td><td>Ventilar por encima de 28 °C y dejar de hacerlo por debajo de 26 °C.</td></tr><tr><td>Flanco</td><td>Contar sucesos: actuar una sola vez cuando algo cambia, no mientras dura.</td><td>Sumar una persona cada vez que se pulsa el botón de entrada.</td></tr><tr><td>Tiempo</td><td>Hacer algo durante un tiempo o cada cierto tiempo, sin parar el programa.</td><td>Regar 10 segundos; mover el servo grado a grado.</td></tr><tr><td>Estados</td><td>El sistema tiene modos distintos y en cada uno se comporta de forma diferente.</td><td>Normal, ventilando y alarma.</td></tr></tbody></table></div></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Histéresis: dos umbrales mejor que uno</p><p>Imaginad la ventilación con un solo umbral: «si la temperatura pasa de 27 °C, abrir; si no, cerrar». Cuando la temperatura del aula ronda los 27 °C, el sensor marca 26,9, luego 27,1, luego 26,8… y la rejilla se abre y se cierra sin parar. El servo se desgasta, hace ruido y el sistema parece estropeado. La solución es la <b>histéresis</b>: usar dos umbrales, uno para encender y otro, más bajo, para apagar. Entre los dos, el actuador se queda como estaba.</p><figure style="max-width:720px;margin:1.2em auto"><a href="../content/resources/histeresis.svg" target="_blank" rel="noopener" title="Ampliar imagen"><img src="../content/resources/histeresis.svg" alt="Dos gráficas con la misma temperatura, que sube de 24,5 °C a casi 29 °C y vuelve a bajar con pequeñas oscilaciones. Arriba, con un solo umbral de 27 °C, el ventilador cambia 20 veces. Abajo, con histéresis (se enciende al pasar de 28 °C y se apaga al bajar de 26 °C), el ventilador cambia solo 2 veces: se enciende una vez y se apaga una vez." style="display:block;max-width:100%;height:auto;margin:auto"/></a><figcaption>La misma temperatura con un umbral y con histéresis: fijaos en cuántas veces cambia el ventilador. <a href="../content/resources/histeresis.svg" target="_blank" rel="noopener">Ampliar (nueva pestaña)</a>.</figcaption></figure><p>En el programa, la histéresis necesita recordar si el actuador está encendido o apagado: según cómo esté, se mira un umbral u otro. En este ejemplo la temperatura se simula con el potenciómetro (de 15 a 35 °C), para poder probarlo girando el mando sin calentar nada. Giradlo despacio alrededor de 27 °C y veréis que el LED no parpadea:</p><p class="cod-tit">p4_histeresis.ino · ventilador con histéresis</p><pre class="codigo"><code>// Histéresis: el LED rojo (hace de ventilador) se enciende por encima de 28 °C
+// y no se apaga hasta que la temperatura baja de 26 °C.
+// Para probarlo sin calentar nada, la temperatura se simula
+// con el potenciómetro (de 15 a 35 °C).
+const int POT = A0;
+const int VENTILADOR = 12;    // LED rojo
+const float ENCENDER = 28.0;  // umbral alto
+const float APAGAR = 26.0;    // umbral bajo
+bool ventilando = false;
+
+void setup() {
+  pinMode(VENTILADOR, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  float t = 15 + analogRead(POT) * 20.0 / 1023;   // temperatura simulada
+  if (!ventilando &amp;&amp; t &gt; ENCENDER) {
+    ventilando = true;
+  } else if (ventilando &amp;&amp; t &lt; APAGAR) {
+    ventilando = false;
+  }
+  digitalWrite(VENTILADOR, ventilando ? HIGH : LOW);
+  Serial.print(&quot;temperatura = &quot;);
+  Serial.println(t, 1);
+  Serial.print(&quot;ventilador = &quot;);
+  Serial.println(ventilando ? 1 : 0);
+  delay(300);
+}</code></pre></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Contar sucesos: el flanco</p><p>Si un programa pregunta «¿está pulsado?» en cada vuelta de <code>loop()</code>, una sola pulsación se cuenta cientos de veces, porque el dedo tarda mucho más en soltar el botón que el programa en dar una vuelta. Para contar hay que detectar el <b>flanco</b>: el instante en que el pulsador <i>pasa</i> de suelto a pulsado. Se hace guardando cómo estaba en la vuelta anterior:</p><p class="cod-tit">p4_flanco.ino · contar pulsaciones</p><pre class="codigo"><code>// Contar pulsaciones: solo se cuenta en el instante en que el pulsador
+// PASA de suelto a pulsado (el flanco)
+const int SW1 = 2;
+bool antes = false;           // ¿estaba pulsado en la vuelta anterior?
+int cuenta = 0;
+
+void setup() {
+  pinMode(SW1, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  bool ahora = digitalRead(SW1) == LOW;
+  if (ahora &amp;&amp; !antes) {
+    cuenta++;
+    Serial.print(&quot;cuenta = &quot;);
+    Serial.println(cuenta);
+  }
+  antes = ahora;
+  delay(20);                  // espera corta contra los rebotes del pulsador
+}</code></pre><p>La pequeña espera del final es el antirrebote que ya usasteis en la unidad de control: evita los <b>rebotes</b>: al pulsar, los contactos metálicos rebotan durante unos milisegundos y, sin esa espera, una pulsación podría contarse dos o tres veces.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Esperar sin bloquear: millis()</p><p>Este es el patrón de tiempo de la tabla, y <code>millis()</code> ya lo usasteis en la unidad de control. <code>delay()</code> detiene el programa entero: mientras espera, no lee sensores ni atiende pulsadores. En un sistema que tiene que estar atento a todo, las esperas se hacen con <code>millis()</code>, que devuelve los milisegundos que han pasado desde que se encendió la placa. La idea es apuntar cuándo pasó algo y, en cada vuelta, preguntar si ya ha pasado el tiempo: <code>if (millis() - antes &gt;= ESPERA)</code>.</p><p>Este ejemplo lo usa para <b>mover un servo con suavidad</b>: en vez de saltar de golpe a su ángulo, avanza de grado en grado, uno cada 15 ms, y mientras tanto el programa sigue atendiendo los pulsadores. SW1 pide abrir y SW2 pide cerrar; si cambiáis de idea a mitad de camino, el servo da la vuelta en ese momento:</p><p class="cod-tit">p4_servo_suave.ino · movimiento suave del servo</p><pre class="codigo"><code>// Movimiento suave: el servo va hacia su ángulo objetivo grado a grado,
+// sin parar el resto del programa.
+// SW1 pide abrir (90 grados) y SW2 pide cerrar (0 grados).
+#include &lt;Servo.h&gt;
+
+Servo compuerta;
+const int PIN_SERVO = A3;          // conector J3 del shield
+const int SW1 = 2;
+const int SW2 = 3;
+const unsigned long PASO_MS = 15;  // ms entre grado y grado (más ms, más lento)
+int angulo = 0;                    // ángulo actual
+int objetivo = 0;                  // ángulo al que tiene que llegar
+unsigned long ultimoPaso = 0;
+
+void setup() {
+  pinMode(SW1, INPUT);
+  pinMode(SW2, INPUT);
+  compuerta.attach(PIN_SERVO);
+  compuerta.write(angulo);
+}
+
+void loop() {
+  if (digitalRead(SW1) == LOW) objetivo = 90;
+  if (digitalRead(SW2) == LOW) objetivo = 0;
+  if (angulo != objetivo &amp;&amp; millis() - ultimoPaso &gt;= PASO_MS) {
+    ultimoPaso = millis();
+    if (angulo &lt; objetivo) angulo++;
+    else angulo--;
+    compuerta.write(angulo);
+  }
+}</code></pre></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Estados: cuando el sistema tiene modos</p><p>Muchos sistemas no hacen siempre lo mismo: se comportan de una forma u otra según el <b>estado</b> en el que estén. La ventilación del aula tiene tres estados, y cada uno sabe a qué otro puede pasar y cuándo. Eso se dibuja en un <b>diagrama de estados</b>: cada caja es un estado y cada flecha, una transición con su condición.</p><figure style="max-width:820px;margin:1.2em auto"><a href="../content/resources/estados_ventilacion.svg" target="_blank" rel="noopener" title="Ampliar imagen"><img src="../content/resources/estados_ventilacion.svg" alt="Diagrama de estados de la ventilación: NORMAL (0, verde, rejilla cerrada) pasa a VENTILANDO (1, amarillo, rejilla abierta) cuando la temperatura supera 28 °C y vuelve cuando baja de 26 °C. VENTILANDO pasa a ALARMA (2, rojo, rejilla abierta y pitido) cuando supera 35 °C y vuelve cuando baja de 33 °C." style="display:block;max-width:100%;height:auto;margin:auto"/></a><figcaption>Diagrama de estados de la ventilación del aula. <a href="../content/resources/estados_ventilacion.svg" target="_blank" rel="noopener">Ampliar (nueva pestaña)</a>.</figcaption></figure><p>En el programa, el estado es una variable y <code>decidir()</code> solo comprueba las flechas que salen del estado actual. Fijaos en que cada pareja de flechas lleva su propia histéresis:</p><p class="cod-tit">Función decidir() de la ventilación (el programa completo está en la página 5)</p><pre class="codigo"><code>void decidir() {
+  if (estado == EST_NORMAL) {
+    if (temperatura &gt; VENTILAR) estado = EST_VENTILANDO;
+  } else if (estado == EST_VENTILANDO) {
+    if (temperatura &gt; ALARMA) estado = EST_ALARMA;
+    else if (temperatura &lt; NORMAL_OTRA_VEZ) estado = EST_NORMAL;
+  } else if (estado == EST_ALARMA) {
+    if (temperatura &lt; FIN_ALARMA) estado = EST_VENTILANDO;
+  }
+}</code></pre><p>El diagrama de estados, o el diagrama de flujo de vuestro control si no tenéis estados, es documentación técnica: hacedlo en draw.io, porque irá a la memoria.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Mover los actuadores con cabeza</p><ul><li><b>Ángulos reales.</b> Probad los ángulos con el mecanismo ya montado (la rejilla, la barrera, la ventana): no tienen por qué ser 0 y 90. Si el servo zumba o se calienta, está empujando contra un tope: reducid el ángulo.</li><li><b>Posición segura al encender.</b> Decidid en qué posición tiene que estar cada actuador cuando la placa arranca y ponedla en <code>setup()</code>.</li><li><b>Velocidad.</b> Un movimiento brusco puede romper una maqueta o asustar a quien está al lado. El movimiento suave de arriba permite elegir la velocidad con una sola constante.</li><li><b>LED RGB y zumbador.</b> Con un servo conectado, el rojo y el azul solo se encienden o apagan; con <code>tone()</code>, tampoco se gradúa el verde. El amarillo se consigue encendiendo a la vez rojo y verde.</li></ul></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Tarea del proyecto · Sprint 2</p><p><span class="etiqueta">EN EQUIPO</span>Lo hace el equipo y se entrega una sola vez por equipo.</p><ol><li><b>Planificación del sprint.</b> Objetivo del sprint en el plan y tarjetas en el Kanban.</li><li>Escribid la tabla de reglas del sistema (cuándo → qué hace) y decidid qué patrón usa cada una.</li><li>Dibujad en draw.io el diagrama de estados (o el de flujo del control) y guardad el PNG y el archivo editable.</li><li>Montad los actuadores en el kit del equipo y probad cada uno por separado, con sus ángulos y posiciones reales.</li><li>Programad <code>decidir()</code> y <code>actuar()</code> y probad cada regla una por una, provocando su condición (con el potenciómetro, tapando la LDR, pulsando…). Anotad en el plan qué reglas funcionan ya.</li></ol><p><b>Está conseguido cuando…</b> cada regla de la tabla hace lo que dice, y los actuadores se mueven a sus posiciones sin forzar y a una velocidad razonable.</p></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Al final del sprint 2: revisión y retrospectiva</p><p>El sprint se cierra con los dos eventos de Scrum que ya conocéis. Recordad que no son lo mismo: la revisión mira el <b>producto</b> y la retrospectiva mira <b>cómo ha trabajado el equipo</b>.</p><ol><li><b>Revisión (breve, por equipo).</b> Enseñáis el incremento a otro equipo o a la clase: cómo reacciona el sistema a cada regla, provocando vosotros la condición delante de quien lo ve. Quien lo ve os hace preguntas y os dice qué cambiaría. Documentación anota en el plan lo que se enseñó, lo que funcionó, lo que no y las sugerencias recibidas.</li><li><b>Retrospectiva (breve).</b> El equipo responde a tres preguntas y las anota en el plan: ¿qué ha ido bien?, ¿qué ha ido mal o nos ha hecho perder tiempo?, ¿qué vamos a cambiar en el próximo sprint? Lo que decidáis tiene que ser concreto («repartir las tarjetas al empezar la clase»), no un deseo («trabajar mejor»).</li><li><b>Actualizar el plan.</b> En el Gantt, marcad con otro color lo que de verdad se ha hecho en cada clase, para compararlo con lo planificado. Si vais retrasados, decidid qué se quita o se mueve del backlog: es mejor una base garantizada que funciona que muchas ampliaciones a medias.</li><li><b>Subir el plan.</b> Descargad el plan en PDF y, en la tarea <b>Plan y seguimiento del proyecto</b>, pulsad <b>Editar entrega</b>, borrad el PDF anterior, subid el nuevo y pulsad <b>Guardar cambios</b>. Todavía sin <b>Enviar tarea</b>.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Si algo no funciona</p><div style="overflow-x:auto;max-width:100%"><table class="tabla-datos"><thead><tr><th>Lo que veis</th><th>Qué comprobáis</th></tr></thead><tbody><tr><td>El servo tiembla o zumba parado</td><td>Está empujando contra un tope: cambiad el ángulo. Si tiembla siempre, revisad que el cable marrón va a GND.</td></tr><tr><td>El servo no se mueve</td><td>Comprobad que el programa hace <code>attach</code> al pin donde está conectado (A3 en el conector J3) y el sentido del conector: marrón a GND, rojo a VCC, naranja a la señal.</td></tr><tr><td>El sistema tarda en responder a un pulsador</td><td>Hay un <code>delay()</code> largo en algún sitio: cambiadlo por <code>millis()</code>.</td></tr><tr><td>Un pulsador cuenta varias veces</td><td>Falta detectar el flanco o la pequeña espera contra los rebotes.</td></tr><tr><td>El rojo o el azul del LED RGB no se gradúan</td><td>Con un servo conectado no tienen PWM: usad <code>digitalWrite</code>.</td></tr></tbody></table></div></div><div class="bloque bloque-nota"><p class="bloque-titulo">Antes de apagar el ordenador</p><p>Los ordenadores del aula vuelven a su estado inicial cada vez que se apagan: lo que se quede en el ordenador se pierde. Al terminar cada clase, el equipo hace siempre esto:</p><ol><li>En el IDE de Arduino, <b>Archivo → Guardar como...</b> con el nombre que toque (por ejemplo <code>proyecto_v3</code>; el número sube en cada clase) y súbelo a la carpeta <b>codigo</b> de la carpeta del equipo en Drive. Así siempre tenéis la última versión y las anteriores.</li><li>Moved las tarjetas del tablero Kanban del plan a su sitio.</li><li>Quien lleva la documentación escribe las tres líneas del diario de equipo: qué hemos hecho, qué ha fallado y qué haremos en la próxima clase.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Lo que tenéis que tener claro al acabar esta página</p><ul><li>Las reglas se escriben primero en castellano (cuándo → qué hace) y después se programan.</li><li>Cinco patrones: umbral, histéresis, flanco, tiempo y estados.</li><li>La histéresis usa dos umbrales para que el actuador no se encienda y apague sin parar.</li><li>Las esperas se hacen con millis(), nunca con delay() largos.</li></ul></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/3-sprint-1-sensores.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/5-sprint-3-integracion.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+
+</body>
+</html>

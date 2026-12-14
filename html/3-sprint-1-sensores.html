@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261026TECI1SDA11PAGE03">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>3. Sprint 1: sensores | Tu primer producto conectado: del plan al prototipo IoT</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Proyecto integrador de automatización e IoT para Tecnología e Ingeniería I">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261026TECI1SDA11PAGE03" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Tu primer producto conectado</a>
+</li>
+<li> <a href="../html/1-el-reto-y-el-plan.html" class="no-ch">1. El reto y el plan</a>
+</li>
+<li> <a href="../html/2-diseno-del-sistema.html" class="no-ch">2. Diseño del sistema</a>
+</li>
+<li class="active"> <a href="../html/3-sprint-1-sensores.html" class="active no-ch">3. Sprint 1: sensores</a>
+</li>
+<li> <a href="../html/4-sprint-2-logica-y-actuadores.html" class="no-ch">4. Sprint 2: lógica y actuadores</a>
+</li>
+<li> <a href="../html/5-sprint-3-integracion.html" class="no-ch">5. Sprint 3: integración</a>
+</li>
+<li> <a href="../html/6-telemetria-y-panel.html" class="no-ch">6. Telemetría y panel</a>
+</li>
+<li> <a href="../html/7-pruebas-error-y-mejora.html" class="no-ch">7. Pruebas, error y mejora</a>
+</li>
+<li> <a href="../html/8-memoria-tecnica.html" class="no-ch">8. Memoria técnica</a>
+</li>
+<li> <a href="../html/9-ensayo-y-presentacion-final.html" class="no-ch">9. Ensayo y presentación final</a>
+</li>
+<li> <a href="../html/catalogo-de-retos.html" class="no-ch">Catálogo de retos</a>
+</li>
+</ul>
+</nav><main id="20261026TECI1SDA11PAGE03" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">Tu primer producto conectado: del plan al prototipo IoT</p></div>
+<div class="page-header"><h1 class="page-title">3. Sprint 1: sensores</h1></div>
+</header><div id="page-content-20261026TECI1SDA11PAGE03" class="page-content">
+<article id="20261026TECI1SDA11BLK003" class="box no-header">
+<header class="box-head no-icon">
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261026TECI1SDA11IDEV003" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261026TECI1SDA11IDEV003&quot;}">
+<style>.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}.exe-content pre.codigo{background:#f6f8fb;border:1px solid var(--chrome-linea);border-left:5px solid var(--chrome);border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.5;white-space:pre;margin:1em 0}.exe-content pre.consola{background:#1d2128;color:#e8edf3;border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.45;white-space:pre;margin:.4em 0 1em}.exe-content pre code{padding:0;background:none;color:inherit;font-size:1em}.exe-content p.cod-tit{font-weight:700;margin:1.2em 0 -.5em;color:var(--chrome-osc)}.exe-content span.etiqueta{display:inline-block;background:var(--chrome);color:#fff;font-weight:700;font-size:.8em;letter-spacing:.04em;border-radius:4px;padding:.1em .55em;margin-right:.5em}.exe-content code{font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}</style><div class="bloque bloque-nota"><p class="bloque-titulo">Qué vais a conseguir en esta página</p><p>Que todas las entradas del sistema se lean bien y den valores con sentido, en unidades físicas, en el Monitor Serial. Este sprint ocupa las clases 3 y 4 y termina con la primera revisión.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Cómo se trabaja en cada sprint</p><p>Al empezar el sprint, el equipo hace la <b>planificación del sprint</b>: escribe en el plan el <b>objetivo del sprint</b> en una frase y elige del backlog las tarjetas que lo consiguen. El objetivo de este primer sprint es siempre el mismo para todos los equipos: <i>«todos los sensores del sistema se leen bien y dan valores con sentido»</i>.</p><p>Como cada persona tiene su kit, el trabajo se reparte en paralelo: cada una prueba y calibra un sensor en su placa y, cuando funciona, lo pasa al programa del equipo. Así, en la clase 4 el programa del equipo ya lee todas las entradas a la vez.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">El esqueleto del programa del equipo</p><p>Un sistema que hace varias cosas a la vez necesita un programa ordenado. Si todo se escribe seguido dentro de <code>loop()</code>, al tercer sensor ya nadie entiende nada, y si alguien pone un <code>delay(5000)</code> el sistema se queda cinco segundos sordo y ciego. Por eso vais a partir de este esqueleto, que reparte el trabajo de cada vuelta de <code>loop()</code> en cuatro funciones:</p><figure style="max-width:660px;margin:1.2em auto"><a href="../content/resources/bucle_programa.svg" target="_blank" rel="noopener" title="Ampliar imagen"><img src="../content/resources/bucle_programa.svg" alt="Ciclo de cuatro pasos que se repite en cada vuelta de loop(): 1 leer (de los sensores a las variables), 2 decidir (las reglas del sistema), 3 actuar (de las variables a los actuadores) y 4 informar (la telemetría, cada segundo); y vuelta a empezar." style="display:block;max-width:100%;height:auto;margin:auto"/></a><figcaption>Las cuatro funciones del programa y su orden en cada vuelta. <a href="../content/resources/bucle_programa.svg" target="_blank" rel="noopener">Ampliar (nueva pestaña)</a>.</figcaption></figure><ul><li><b>leerSensores()</b> lee todas las entradas y las guarda en variables. Es la única función que toca los sensores.</li><li><b>decidir()</b> aplica las reglas del sistema a esas variables y decide qué tiene que pasar. No toca ni sensores ni actuadores: solo variables.</li><li><b>actuar()</b> lleva a los actuadores lo que se ha decidido.</li><li><b>informar()</b> envía los datos por el puerto serie. No se ejecuta en cada vuelta, sino una vez por segundo: lo controla <code>millis()</code>, el reloj interno de la placa, sin detener el programa, igual que en la unidad de control.</li></ul><p>Esta forma de repartir tiene otra ventaja: cada función puede tener un responsable distinto, y si algo falla es fácil saber dónde mirar.</p><p>En el esqueleto aparece una forma corta de elegir entre dos valores que todavía no habéis usado: <code>condición ? valorSiSeCumple : valorSiNo</code>. Por ejemplo, <code>ledEncendido ? HIGH : LOW</code> vale <code>HIGH</code> si <code>ledEncendido</code> es verdadero y <code>LOW</code> si es falso. Hace lo mismo que un <code>if</code> con su <code>else</code>, pero cabe dentro de otra instrucción, como <code>digitalWrite()</code>. Si os resulta más claro, podéis escribir el <code>if</code> completo.</p><p>Este es el esqueleto completo; ya funciona (el LED azul sigue al pulsador SW1, y cada segundo se envían la luz, la temperatura y el estado del LED). Copiadlo, guardadlo como <code>proyecto_v1</code> y id sustituyendo el ejemplo por lo de vuestro sistema:</p><p class="cod-tit">proyecto_v1.ino · esqueleto del programa del equipo</p><pre class="codigo"><code>// PROYECTO INTEGRADOR - esqueleto del programa del equipo
+// Equipo: (vuestro número de equipo)   Reto: (el reto que habéis elegido)
+// En cada vuelta de loop(): leer -&gt; decidir -&gt; actuar -&gt; informar.
+// Nada de delay() largos: el sistema tiene que seguir atento mientras espera.
+
+// ---------- 1. Pines (shield HY-M302) ----------
+const int PULSADOR_1 = 2;     // SW1: pulsado = LOW
+const int LED_AZUL = 13;
+const int LDR = A1;           // más luz, lectura mayor
+const int SENSOR_T = A2;      // LM35: 10 mV por grado
+
+// ---------- 2. Ajustes del sistema ----------
+const unsigned long CADA_INFORME = 1000;   // milisegundos entre dos informes
+
+// ---------- 3. Estado del sistema ----------
+int luz = 0;                  // de 0 a 1023
+float temperatura = 0;        // en grados Celsius
+bool pulsado = false;
+bool ledEncendido = false;
+unsigned long ultimoInforme = 0;
+
+void setup() {
+  pinMode(PULSADOR_1, INPUT);
+  pinMode(LED_AZUL, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  leerSensores();
+  decidir();
+  actuar();
+  if (millis() - ultimoInforme &gt;= CADA_INFORME) {
+    ultimoInforme = millis();
+    informar();
+  }
+}
+
+// Lee todas las entradas y las guarda en las variables de estado
+void leerSensores() {
+  luz = leerAnalogico(LDR);
+  temperatura = leerAnalogico(SENSOR_T) * 5000.0 / 1023 / 10;
+  pulsado = digitalRead(PULSADOR_1) == LOW;
+}
+
+// Lectura de descarte antes de la buena: el UNO tiene un solo conversor
+// para todas las entradas analógicas
+int leerAnalogico(int pin) {
+  analogRead(pin);
+  delay(10);
+  return analogRead(pin);
+}
+
+// Las reglas del sistema: aquí va la lógica de control de vuestro reto
+void decidir() {
+  ledEncendido = pulsado;     // ejemplo: el LED azul sigue al pulsador SW1
+}
+
+// Lleva a los actuadores lo que se ha decidido
+void actuar() {
+  digitalWrite(LED_AZUL, ledEncendido ? HIGH : LOW);
+}
+
+// Telemetría: una sola línea con todos los datos, en la forma nombre=valor
+// separados por comas (la del panel de la unidad de control)
+void informar() {
+  Serial.print(&quot;luz=&quot;);
+  Serial.print(luz);
+  Serial.print(&quot;,temperatura=&quot;);
+  Serial.print(temperatura, 1);
+  Serial.print(&quot;,led=&quot;);
+  Serial.println(ledEncendido ? 1 : 0);
+}</code></pre><p>Fijaos en tres cosas que os van a servir en todo el proyecto. Los pines y los ajustes van arriba, con nombre, para cambiarlos en un solo sitio. Las lecturas analógicas pasan por <code>leerAnalogico()</code>, que hace la lectura de descarte. Y la telemetría sale en una sola línea por envío, con los datos en la forma <code>nombre=valor</code> separados por comas: es la que usasteis con el panel en la unidad de control, y la que el panel entiende.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Calibrar: de la lectura a la magnitud física</p><p>Un sensor analógico da un número entre 0 y 1023. Ese número no significa nada hasta que se convierte en algo con sentido para vuestro sistema. Hay tres situaciones:</p><ul><li><b>El sensor tiene una fórmula conocida.</b> El LM35 da 10 mV por grado, así que la temperatura es <code>lectura × 5000 / 1023 / 10</code>. Aun así, hay que comprobarla: comparad lo que mide con un termómetro y, si hay una diferencia constante, corregidla en el programa.</li><li><b>El sensor no tiene una fórmula sencilla.</b> Es el caso de la LDR: su lectura depende de la luz, pero no de una forma fácil de calcular. Lo que se hace es medirla en las situaciones que le importan a vuestro sistema (aula a oscuras, luces encendidas, sol directo, una mano tapándola…) y anotar los valores en una <b>tabla de calibración</b>. Los umbrales del programa se eligen después mirando esa tabla, con margen entre una situación y otra.</li><li><b>La lectura baila.</b> Casi todos los sensores tienen algo de ruido: la lectura cambia un poco aunque nada cambie. Se arregla haciendo la <b>media</b> de varias lecturas seguidas.</li></ul><p>Este programa sirve para calibrar cualquier sensor analógico: muestra la lectura cruda y la media de 20 lecturas. Cambiad el pin de la primera línea por el del sensor que estéis calibrando:</p><p class="cod-tit">p3_calibrar.ino · lectura cruda y media de un sensor</p><pre class="codigo"><code>// Calibración: muestra la lectura cruda de un sensor
+// y la media de 20 lecturas seguidas
+const int SENSOR = A1;        // el pin del sensor que estáis calibrando
+const int N = 20;             // número de lecturas que se promedian
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  analogRead(SENSOR);         // lectura de descarte
+  delay(10);
+  int cruda = analogRead(SENSOR);
+  Serial.print(&quot;cruda = &quot;);
+  Serial.println(cruda);
+  Serial.print(&quot;media = &quot;);
+  Serial.println(media(SENSOR, N));
+  delay(500);
+}
+
+// Media de n lecturas seguidas: suaviza el ruido del sensor
+float media(int pin, int n) {
+  long suma = 0;
+  for (int i = 0; i &lt; n; i++) {
+    suma += analogRead(pin);
+    delay(2);
+  }
+  return suma / (float) n;
+}</code></pre><p>Si la media apenas cambia y la lectura cruda salta mucho, en vuestro programa usad la media. Si las dos son estables, basta con la lectura normal.</p></div><div class="bloque bloque-nota"><p class="bloque-titulo">Si usáis un sensor de fuera del kit</p><p>Para un módulo externo (un sensor de distancia por ultrasonidos, un sensor de humedad del suelo…) buscad su hoja de características y un ejemplo de conexión: es parte de la investigación del reto. Recordad que solo cabe en D7, D8 o A3, y probadlo primero solo, en un kit aparte, antes de juntarlo con lo demás.</p></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Tarea del proyecto · Sprint 1</p><p><span class="etiqueta">EN EQUIPO</span>Lo hace el equipo y se entrega una sola vez por equipo.</p><ol><li><b>Planificación del sprint.</b> Escribid el objetivo del sprint en el plan y moved al Kanban, a «Por hacer», las tarjetas de los sensores. Cada persona toma la suya.</li><li>Cada persona prueba su sensor en su propio kit con <code>p3_calibrar</code> y rellena su parte de la tabla de calibración del plan: situación, lectura media y qué tendría que hacer el sistema en ese caso.</li><li>En el kit del equipo, con el esqueleto del programa: completad <code>leerSensores()</code> con todos vuestros sensores, convertidos a su magnitud (grados, «hay luz o no», centímetros…), y <code>informar()</code> con todos sus valores.</li><li>Comprobad en el Monitor Serial que cada valor cambia cuando debe: tapad la LDR, tocad el LM35, girad el potenciómetro…</li><li>Haced una foto del montaje y guardadla en la carpeta <b>fotos</b>: os hará falta para la memoria.</li></ol><p><b>Está conseguido cuando…</b> el programa del equipo muestra en el Monitor Serial todos los sensores del sistema, en unidades con sentido, y cambian como tienen que cambiar.</p></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Al final del sprint 1: revisión y retrospectiva</p><p>El sprint se cierra con los dos eventos de Scrum que ya conocéis. Recordad que no son lo mismo: la revisión mira el <b>producto</b> y la retrospectiva mira <b>cómo ha trabajado el equipo</b>.</p><ol><li><b>Revisión (breve, por equipo).</b> Enseñáis el incremento a otro equipo o a la clase: el Monitor Serial con todos los valores y cómo cambian cuando cambiáis las condiciones. Quien lo ve os hace preguntas y os dice qué cambiaría. Documentación anota en el plan lo que se enseñó, lo que funcionó, lo que no y las sugerencias recibidas.</li><li><b>Retrospectiva (breve).</b> El equipo responde a tres preguntas y las anota en el plan: ¿qué ha ido bien?, ¿qué ha ido mal o nos ha hecho perder tiempo?, ¿qué vamos a cambiar en el próximo sprint? Lo que decidáis tiene que ser concreto («repartir las tarjetas al empezar la clase»), no un deseo («trabajar mejor»).</li><li><b>Actualizar el plan.</b> En el Gantt, marcad con otro color lo que de verdad se ha hecho en cada clase, para compararlo con lo planificado. Si vais retrasados, decidid qué se quita o se mueve del backlog: es mejor una base garantizada que funciona que muchas ampliaciones a medias.</li><li><b>Subir el plan.</b> Descargad el plan en PDF y, en la tarea <b>Plan y seguimiento del proyecto</b>, pulsad <b>Editar entrega</b>, borrad el PDF anterior, subid el nuevo y pulsad <b>Guardar cambios</b>. Todavía sin <b>Enviar tarea</b>.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Si algo no funciona</p><div style="overflow-x:auto;max-width:100%"><table class="tabla-datos"><thead><tr><th>Lo que veis</th><th>Qué comprobáis</th></tr></thead><tbody><tr><td>Un pulsador lee siempre lo mismo</td><td>Las patillas de debajo del shield pueden tocar el metal del conector USB de la placa: separad un poco el shield o poned cinta aislante sobre el conector.</td></tr><tr><td>La LDR no responde</td><td>Puede tener mal contacto: movedla un poco con cuidado.</td></tr><tr><td>Un sensor «sigue» a otro</td><td>Falta la lectura de descarte: usad siempre <code>leerAnalogico()</code>.</td></tr><tr><td>En el Monitor Serial salen símbolos raros</td><td>La velocidad de abajo a la derecha tiene que ser 9600 baudio, la misma que <code>Serial.begin(9600)</code>.</td></tr><tr><td>El IDE no encuentra la placa</td><td>Revisad el cable USB y elegid el puerto en <b>Herramientas → Puerto Serial</b>.</td></tr></tbody></table></div></div><div class="bloque bloque-nota"><p class="bloque-titulo">Antes de apagar el ordenador</p><p>Los ordenadores del aula vuelven a su estado inicial cada vez que se apagan: lo que se quede en el ordenador se pierde. Al terminar cada clase, el equipo hace siempre esto:</p><ol><li>En el IDE de Arduino, <b>Archivo → Guardar como...</b> con el nombre que toque (por ejemplo <code>proyecto_v3</code>; el número sube en cada clase) y súbelo a la carpeta <b>codigo</b> de la carpeta del equipo en Drive. Así siempre tenéis la última versión y las anteriores.</li><li>Moved las tarjetas del tablero Kanban del plan a su sitio.</li><li>Quien lleva la documentación escribe las tres líneas del diario de equipo: qué hemos hecho, qué ha fallado y qué haremos en la próxima clase.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Lo que tenéis que tener claro al acabar esta página</p><ul><li>El programa se reparte en leer, decidir, actuar e informar; cada función hace solo lo suyo.</li><li>Nada de delay() largos: el sistema tiene que seguir leyendo mientras espera.</li><li>Calibrar es convertir la lectura en algo con sentido: con la fórmula del sensor o con una tabla de calibración.</li><li>La media de varias lecturas quita el ruido; la lectura de descarte evita que un sensor arrastre a otro.</li></ul></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/2-diseno-del-sistema.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/4-sprint-2-logica-y-actuadores.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+
+</body>
+</html>

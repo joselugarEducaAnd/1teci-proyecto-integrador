@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261026TECI1SDA11PAGE05">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>5. Sprint 3: integración | Tu primer producto conectado: del plan al prototipo IoT</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Proyecto integrador de automatización e IoT para Tecnología e Ingeniería I">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261026TECI1SDA11PAGE05" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Tu primer producto conectado</a>
+</li>
+<li> <a href="../html/1-el-reto-y-el-plan.html" class="no-ch">1. El reto y el plan</a>
+</li>
+<li> <a href="../html/2-diseno-del-sistema.html" class="no-ch">2. Diseño del sistema</a>
+</li>
+<li> <a href="../html/3-sprint-1-sensores.html" class="no-ch">3. Sprint 1: sensores</a>
+</li>
+<li> <a href="../html/4-sprint-2-logica-y-actuadores.html" class="no-ch">4. Sprint 2: lógica y actuadores</a>
+</li>
+<li class="active"> <a href="../html/5-sprint-3-integracion.html" class="active no-ch">5. Sprint 3: integración</a>
+</li>
+<li> <a href="../html/6-telemetria-y-panel.html" class="no-ch">6. Telemetría y panel</a>
+</li>
+<li> <a href="../html/7-pruebas-error-y-mejora.html" class="no-ch">7. Pruebas, error y mejora</a>
+</li>
+<li> <a href="../html/8-memoria-tecnica.html" class="no-ch">8. Memoria técnica</a>
+</li>
+<li> <a href="../html/9-ensayo-y-presentacion-final.html" class="no-ch">9. Ensayo y presentación final</a>
+</li>
+<li> <a href="../html/catalogo-de-retos.html" class="no-ch">Catálogo de retos</a>
+</li>
+</ul>
+</nav><main id="20261026TECI1SDA11PAGE05" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">Tu primer producto conectado: del plan al prototipo IoT</p></div>
+<div class="page-header"><h1 class="page-title">5. Sprint 3: integración</h1></div>
+</header><div id="page-content-20261026TECI1SDA11PAGE05" class="page-content">
+<article id="20261026TECI1SDA11BLK005" class="box no-header">
+<header class="box-head no-icon">
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261026TECI1SDA11IDEV005" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261026TECI1SDA11IDEV005&quot;}">
+<style>.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}.exe-content pre.codigo{background:#f6f8fb;border:1px solid var(--chrome-linea);border-left:5px solid var(--chrome);border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.5;white-space:pre;margin:1em 0}.exe-content pre.consola{background:#1d2128;color:#e8edf3;border-radius:8px;padding:.8em 1em;overflow-x:auto;font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;font-size:.9em;line-height:1.45;white-space:pre;margin:.4em 0 1em}.exe-content pre code{padding:0;background:none;color:inherit;font-size:1em}.exe-content p.cod-tit{font-weight:700;margin:1.2em 0 -.5em;color:var(--chrome-osc)}.exe-content span.etiqueta{display:inline-block;background:var(--chrome);color:#fff;font-weight:700;font-size:.8em;letter-spacing:.04em;border-radius:4px;padding:.1em .55em;margin-right:.5em}.exe-content code{font-family:"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace}</style><div class="bloque bloque-nota"><p class="bloque-titulo">Qué vais a conseguir en esta página</p><p>Juntar entradas, lógica y actuadores en un solo programa que funcione completo, y hacerlo robusto: que se comporte bien también en los casos límite. Este sprint es la clase 7 y termina con la tercera revisión.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Integrar es más que juntar</p><p>Cada pieza funcionaba sola; ahora tienen que funcionar juntas. Al juntarlas aparecen problemas nuevos: dos partes que usan el mismo pin, una espera que bloquea a otra, un actuador que mete ruido en un sensor… La forma de que no se mezclen todos los fallos a la vez es la <b>integración incremental</b>:</p><ol><li>Partid de la última versión que funciona y guardadla en Drive antes de tocar nada.</li><li>Añadid <b>una sola pieza</b> (un sensor, una regla, un actuador).</li><li>Probad que funciona la pieza nueva <b>y</b> que todo lo anterior sigue funcionando.</li><li>Si funciona, guardad una versión nueva. Si no, el fallo está casi seguro en lo último que habéis añadido; y si no lo encontráis, siempre podéis volver a la versión anterior.</li></ol></div><div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto: la ventilación automática completa</p><p>Este es el programa completo del ejemplo del libro, construido sobre el esqueleto de la página 3. Leedlo con el diagrama funcional de la página 2 y el diagrama de estados de la página 4 al lado: cada parte del programa corresponde a una parte de los diagramas.</p><p class="cod-tit">p5_ventilacion.ino · ventilación automática de un aula</p><pre class="codigo"><code>// Ejemplo resuelto: ventilación automática de un aula de informática.
+// Estados: 0 NORMAL (verde, rejilla cerrada)
+//          1 VENTILANDO (amarillo, rejilla abierta)
+//          2 ALARMA (rojo, rejilla abierta y pitido intermitente)
+#include &lt;Servo.h&gt;
+
+// ---------- 1. Pines ----------
+const int SENSOR_T = A2;      // LM35
+const int POT = A0;           // para simular la temperatura en las pruebas
+const int ROJO = 9;           // LED RGB: con servo, solo encendido o apagado
+const int VERDE = 11;
+const int ZUMBADOR = 5;
+const int PIN_SERVO = A3;     // conector J3
+
+// ---------- 2. Ajustes ----------
+const bool SIMULAR = false;   // true: temperatura del potenciómetro (15-45 °C)
+const float VENTILAR = 28.0;  // histéresis de la ventilación: se abre a 28 °C...
+const float NORMAL_OTRA_VEZ = 26.0;   // ...y se cierra por debajo de 26 °C
+const float ALARMA = 35.0;    // histéresis de la alarma
+const float FIN_ALARMA = 33.0;
+const int REJILLA_CERRADA = 0;
+const int REJILLA_ABIERTA = 90;
+const unsigned long CADA_INFORME = 1000;
+
+// ---------- 3. Estado ----------
+const int EST_NORMAL = 0;
+const int EST_VENTILANDO = 1;
+const int EST_ALARMA = 2;
+int estado = EST_NORMAL;
+float temperatura = 0;
+bool sonando = false;
+Servo rejilla;
+unsigned long ultimoInforme = 0;
+
+void setup() {
+  pinMode(ROJO, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+  rejilla.attach(PIN_SERVO);
+  Serial.begin(9600);
+}
+
+void loop() {
+  leerSensores();
+  decidir();
+  actuar();
+  if (millis() - ultimoInforme &gt;= CADA_INFORME) {
+    ultimoInforme = millis();
+    informar();
+  }
+}
+
+void leerSensores() {
+  if (SIMULAR) {
+    temperatura = 15 + leerAnalogico(POT) * 30.0 / 1023;
+  } else {
+    temperatura = leerAnalogico(SENSOR_T) * 5000.0 / 1023 / 10;
+  }
+}
+
+int leerAnalogico(int pin) {
+  analogRead(pin);            // lectura de descarte
+  delay(10);
+  return analogRead(pin);
+}
+
+// Cada estado solo mira las condiciones que le hacen cambiar a otro
+void decidir() {
+  if (estado == EST_NORMAL) {
+    if (temperatura &gt; VENTILAR) estado = EST_VENTILANDO;
+  } else if (estado == EST_VENTILANDO) {
+    if (temperatura &gt; ALARMA) estado = EST_ALARMA;
+    else if (temperatura &lt; NORMAL_OTRA_VEZ) estado = EST_NORMAL;
+  } else if (estado == EST_ALARMA) {
+    if (temperatura &lt; FIN_ALARMA) estado = EST_VENTILANDO;
+  }
+}
+
+void actuar() {
+  // verde y rojo a la vez = amarillo
+  digitalWrite(VERDE, estado != EST_ALARMA ? HIGH : LOW);
+  digitalWrite(ROJO, estado != EST_NORMAL ? HIGH : LOW);
+  rejilla.write(estado == EST_NORMAL ? REJILLA_CERRADA : REJILLA_ABIERTA);
+  // pitido intermitente: medio segundo sí, medio no
+  bool debeSonar = estado == EST_ALARMA &amp;&amp; (millis() / 500) % 2 == 0;
+  if (debeSonar &amp;&amp; !sonando) tone(ZUMBADOR, 1760);
+  if (!debeSonar &amp;&amp; sonando) noTone(ZUMBADOR);
+  sonando = debeSonar;
+}
+
+// Telemetría: una sola línea con todos los datos, en la forma nombre=valor
+// separados por comas (la del panel de la unidad de control)
+void informar() {
+  Serial.print(&quot;temperatura=&quot;);
+  Serial.print(temperatura, 1);
+  Serial.print(&quot;,estado=&quot;);
+  Serial.println(estado);
+}</code></pre><div style="overflow-x:auto;max-width:100%"><table class="tabla-datos"><thead><tr><th>Parte</th><th>Qué hace</th></tr></thead><tbody><tr><td>Pines, ajustes y estado</td><td>Todo lo que se puede cambiar está arriba con nombre: los pines, los cuatro umbrales, los ángulos de la rejilla y cada cuánto se informa.</td></tr><tr><td><code>SIMULAR</code></td><td>Con <code>true</code>, la temperatura sale del potenciómetro (de 15 a 45 °C) y se pueden probar todos los estados en un minuto, sin calentar nada. Para el sistema real se deja en <code>false</code>.</td></tr><tr><td><code>decidir()</code></td><td>Solo cambia el estado, mirando las flechas del diagrama de estados.</td></tr><tr><td><code>actuar()</code></td><td>Traduce el estado a los actuadores: el color del LED, la posición de la rejilla y el pitido, que suena medio segundo sí y medio no calculándolo con <code>millis()</code>, sin detener nada: <code>millis() / 500</code> cuenta los medios segundos que han pasado (al dividir dos números enteros, C++ se queda con la parte entera, como <code>//</code> en Python) y <code>% 2</code> es el resto de dividir entre 2, que vale 0 en un medio segundo y 1 en el siguiente.</td></tr><tr><td><code>informar()</code></td><td>Cada segundo envía la temperatura y el número del estado.</td></tr></tbody></table></div><p>Un detalle de <code>actuar()</code>: <code>tone()</code> solo se llama cuando el pitido tiene que empezar y <code>noTone()</code> cuando tiene que parar. Si se llamaran en cada vuelta, el zumbador daría chasquidos.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Casos límite y robustez</p><p>Un sistema es <b>robusto</b> si se comporta bien también cuando pasan cosas raras. Los <b>casos límite</b> son esas situaciones que en una prueba normal no aparecen, pero que en la vida real acaban pasando:</p><ul><li><b>Justo en el umbral:</b> ¿qué hace el sistema con exactamente 28,0 °C? ¿Y si la magnitud se queda un buen rato entre los dos umbrales?</li><li><b>Sensor desconectado o roto:</b> una entrada analógica suelta da valores sin sentido (por ejemplo, una temperatura de 0 °C o de más de 100 °C en un aula). El programa tiene que detectarlo y no actuar como si fuera verdad.</li><li><b>Pulsaciones raras:</b> muy rápidas, muy largas o en los dos pulsadores a la vez.</li><li><b>Encendido:</b> al conectar la placa, ¿en qué estado arranca y qué hacen los actuadores en el primer segundo?</li><li><b>Mucho tiempo funcionando:</b> el sistema tiene que seguir bien al cabo de una clase entera.</li></ul><p>Para cada caso límite, decidid cuál es el <b>estado seguro</b> de vuestro sistema: lo que debe hacer cuando no está seguro de lo que pasa. En la ventilación, ante una temperatura imposible, lo prudente sería abrir la rejilla y avisar; en un control de acceso, quizá lo prudente es no dejar pasar a nadie más.</p></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Tarea del proyecto · Sprint 3</p><p><span class="etiqueta">EN EQUIPO</span>Lo hace el equipo y se entrega una sola vez por equipo.</p><ol><li><b>Planificación del sprint.</b> Objetivo del sprint en el plan y tarjetas en el Kanban.</li><li>Integrad en un solo programa todo lo de los sprints 1 y 2, pieza a pieza y guardando una versión cada vez que algo funciona.</li><li>Añadid una constante <code>SIMULAR</code> (o algo parecido) que os permita provocar todas las situaciones sin tener que esperar a que ocurran de verdad.</li><li>Escribid en el plan al menos cuatro casos límite de vuestro sistema y el estado seguro de cada uno, y programad lo que haga falta para que se cumpla.</li></ol><p><b>Está conseguido cuando…</b> el sistema completo funciona con un solo programa, cumple todas las reglas a la vez y responde como habéis decidido en los casos límite. Esta es vuestra base garantizada.</p></div><div class="bloque bloque-actividad"><p class="bloque-titulo">Al final del sprint 3: revisión y retrospectiva</p><p>El sprint se cierra con los dos eventos de Scrum que ya conocéis. Recordad que no son lo mismo: la revisión mira el <b>producto</b> y la retrospectiva mira <b>cómo ha trabajado el equipo</b>.</p><ol><li><b>Revisión (breve, por equipo).</b> Enseñáis el incremento a otro equipo o a la clase: el sistema completo funcionando, y al menos un caso límite provocado delante de quien lo ve. Quien lo ve os hace preguntas y os dice qué cambiaría. Documentación anota en el plan lo que se enseñó, lo que funcionó, lo que no y las sugerencias recibidas.</li><li><b>Retrospectiva (breve).</b> El equipo responde a tres preguntas y las anota en el plan: ¿qué ha ido bien?, ¿qué ha ido mal o nos ha hecho perder tiempo?, ¿qué vamos a cambiar en el próximo sprint? Lo que decidáis tiene que ser concreto («repartir las tarjetas al empezar la clase»), no un deseo («trabajar mejor»).</li><li><b>Actualizar el plan.</b> En el Gantt, marcad con otro color lo que de verdad se ha hecho en cada clase, para compararlo con lo planificado. Si vais retrasados, decidid qué se quita o se mueve del backlog: es mejor una base garantizada que funciona que muchas ampliaciones a medias.</li><li><b>Subir el plan.</b> Descargad el plan en PDF y, en la tarea <b>Plan y seguimiento del proyecto</b>, pulsad <b>Editar entrega</b>, borrad el PDF anterior, subid el nuevo y pulsad <b>Guardar cambios</b>. Todavía sin <b>Enviar tarea</b>.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Antes de apagar el ordenador</p><p>Los ordenadores del aula vuelven a su estado inicial cada vez que se apagan: lo que se quede en el ordenador se pierde. Al terminar cada clase, el equipo hace siempre esto:</p><ol><li>En el IDE de Arduino, <b>Archivo → Guardar como...</b> con el nombre que toque (por ejemplo <code>proyecto_v3</code>; el número sube en cada clase) y súbelo a la carpeta <b>codigo</b> de la carpeta del equipo en Drive. Así siempre tenéis la última versión y las anteriores.</li><li>Moved las tarjetas del tablero Kanban del plan a su sitio.</li><li>Quien lleva la documentación escribe las tres líneas del diario de equipo: qué hemos hecho, qué ha fallado y qué haremos en la próxima clase.</li></ol></div><div class="bloque bloque-nota"><p class="bloque-titulo">Lo que tenéis que tener claro al acabar esta página</p><ul><li>Se integra pieza a pieza, probando todo después de cada una y guardando una versión cada vez que funciona.</li><li>Una constante para simular las entradas permite probar todos los estados en poco tiempo.</li><li>Un sistema robusto se comporta bien en los casos límite y, si duda, va a su estado seguro.</li></ul></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/4-sprint-2-logica-y-actuadores.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/6-telemetria-y-panel.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+
+</body>
+</html>
